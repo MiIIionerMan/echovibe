@@ -19,40 +19,16 @@
             --text-primary: #EAEAEA;
             --text-secondary: #A0A0A0;
         }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-primary); }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-color); }
         ::-webkit-scrollbar-thumb { background: #4a4a4a; border-radius: 10px; }
-
-        .neumorphic {
-            background: var(--ui-color);
-            border-radius: 1rem;
-            box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-        }
-        .neumorphic-inset {
-            background: var(--ui-color);
-            border-radius: 0.75rem;
-            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-        }
-        .neumorphic-button {
-            background: var(--ui-color);
-            border-radius: 50%;
-            box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
-            transition: all 0.2s ease-in-out;
-        }
-        .neumorphic-button:active {
-            box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-        }
-        
+        .neumorphic { background: var(--ui-color); border-radius: 1rem; box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light); }
+        .neumorphic-inset { background: var(--ui-color); border-radius: 0.75rem; box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
+        .neumorphic-button { background: var(--ui-color); border-radius: 50%; box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); transition: all 0.2s ease-in-out; }
+        .neumorphic-button:active { box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light); }
         .hidden-view { display: none !important; }
-
-        .active-link {
-            color: var(--accent-color);
-        }
+        .active-link { color: var(--accent-color); }
         .now-playing h4 { color: var(--accent-color); }
         .sound-bar { display: none; }
         .now-playing .sound-bar { display: flex; justify-content: space-between; width: 20px; height: 16px; align-items: flex-end; }
@@ -60,8 +36,6 @@
         .sound-bar span:nth-child(2) { animation-delay: -1.0s; }
         .sound-bar span:nth-child(3) { animation-delay: -0.8s; }
         @keyframes bounce { 0%, 40%, 100% { transform: scaleY(0.4); } 20% { transform: scaleY(1.0); } }
-
-        /* Custom Range Slider */
         input[type="range"] { -webkit-appearance: none; background: transparent; cursor: pointer; }
         input[type="range"]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(to right, #101010, #2f2f2f); border-radius: 3px; }
         input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; background: var(--text-primary); border-radius: 50%; margin-top: -5px; box-shadow: 2px 2px 4px var(--shadow-dark); }
@@ -74,55 +48,30 @@
         <div class="flex flex-1 overflow-hidden gap-2 md:gap-3">
             <!-- Sidebar (Desktop) -->
             <aside class="w-64 neumorphic p-4 flex-shrink-0 hidden md:flex flex-col">
-                <div class="p-4 mb-6 flex items-center gap-x-3 text-2xl font-bold">
-                    <i class="fas fa-compact-disc text-accent-color"></i>
-                    <h1>EchoVibe</h1>
-                </div>
+                 <div class="p-4 mb-6 flex items-center gap-x-3 text-2xl font-bold"> <i class="fas fa-compact-disc text-accent-color"></i> <h1>EchoVibe</h1> </div>
                 <nav class="flex flex-col space-y-4">
                     <a href="#" id="home-link" class="nav-link font-semibold flex items-center p-3 rounded-lg transition hover:bg-black/10 active-link"><i class="fas fa-home mr-4 text-xl w-6 text-center"></i> Home</a>
                     <a href="#" id="search-link" class="nav-link font-semibold flex items-center p-3 rounded-lg transition hover:bg-black/10"><i class="fas fa-search mr-4 text-xl w-6 text-center"></i> Search</a>
                     <a href="#" id="liked-songs-link" class="nav-link font-semibold flex items-center p-3 rounded-lg transition hover:bg-black/10"><i class="fas fa-heart mr-4 text-xl w-6 text-center"></i> Liked</a>
                 </nav>
-                <div class="mt-auto">
-                    <button id="admin-switch-btn" class="nav-link font-semibold w-full text-left p-3 rounded-lg transition hover:bg-black/10"><i class="fas fa-tools mr-4 text-xl w-6 text-center"></i> Admin</button>
-                </div>
+                <div class="mt-auto"> <button id="admin-switch-btn" class="nav-link font-semibold w-full text-left p-3 rounded-lg transition hover:bg-black/10"><i class="fas fa-tools mr-4 text-xl w-6 text-center"></i> Admin</button> </div>
             </aside>
 
             <!-- Main Content -->
             <main id="main-content" class="flex-1 neumorphic overflow-y-auto">
                 <header class="p-4 md:p-6 flex justify-center items-center sticky top-0 z-10 bg-[var(--ui-color)]/80 backdrop-blur-sm">
-                    <div id="search-bar-container" class="hidden-view w-full md:w-1/2">
-                         <input type="text" id="search-input" placeholder="Search for songs or artists..." class="neumorphic-inset w-full px-5 py-3 text-sm text-[var(--text-primary)] focus:outline-none">
-                    </div>
+                    <div id="search-bar-container" class="hidden-view w-full md:w-1/2"> <input type="text" id="search-input" placeholder="Search for songs or artists..." class="neumorphic-inset w-full px-5 py-3 text-sm text-[var(--text-primary)] focus:outline-none"> </div>
                 </header>
-                
                 <div class="p-4 md:p-6">
-                    <!-- Views -->
-                    <div id="home-view" class="">
-                        <h1 class="text-3xl md:text-4xl font-bold mb-8">Featured</h1>
-                        <div id="playlist-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6"></div>
-                        <div class="mt-12"><h2 class="text-2xl font-bold mb-6">All Songs</h2><div id="your-playlists"></div></div>
-                    </div>
-                    <div id="search-view" class="hidden-view">
-                         <h1 class="text-3xl md:text-4xl font-bold mb-8">Search Results</h1><div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6"></div>
-                    </div>
+                    <div id="home-view" class=""> <h1 class="text-3xl md:text-4xl font-bold mb-8">Featured</h1> <div id="playlist-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6"></div> <div class="mt-12"><h2 class="text-2xl font-bold mb-6">All Songs</h2><div id="your-playlists"></div></div> </div>
+                    <div id="search-view" class="hidden-view"> <h1 class="text-3xl md:text-4xl font-bold mb-8">Search Results</h1> <div id="search-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6"></div> </div>
                     <div id="liked-songs-view" class="hidden-view"><h1 class="text-3xl md:text-4xl font-bold mb-8">Liked Songs</h1><div id="liked-songs-grid"></div></div>
                     <div id="artist-view" class="hidden-view"><h1 id="artist-name-header" class="text-4xl md:text-6xl font-extrabold mb-8">Artist</h1><div id="artist-songs-grid"></div></div>
                     <div id="admin-view" class="hidden-view">
                         <h1 class="text-3xl md:text-4xl font-bold mb-8">Admin Panel</h1>
                         <div class="grid md:grid-cols-2 gap-8">
-                            <div class="neumorphic p-6">
-                                <h2 class="text-xl font-semibold mb-4">Add a New Song</h2>
-                                <input type="text" id="admin-title" placeholder="Song Title" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none">
-                                <input type="text" id="admin-artist" placeholder="Artist Name" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none">
-                                <input type="text" id="admin-thumbnail" placeholder="Thumbnail URL" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none">
-                                <input type="text" id="admin-audio" placeholder="Audio URL" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none">
-                                <button id="add-song-btn" class="w-full bg-[var(--accent-color)] text-black font-bold py-3 px-4 rounded-lg hover:opacity-90 transition">Add Song</button>
-                            </div>
-                             <div class="neumorphic p-6">
-                                <h2 class="text-xl font-semibold mb-4">Manage Songs</h2>
-                                <div id="manage-songs-list" class="max-h-96 overflow-y-auto"></div>
-                            </div>
+                            <div class="neumorphic p-6"> <h2 class="text-xl font-semibold mb-4">Add a New Song</h2> <input type="text" id="admin-title" placeholder="Song Title" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none"> <input type="text" id="admin-artist" placeholder="Artist Name" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none"> <input type="text" id="admin-thumbnail" placeholder="Thumbnail URL" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none"> <input type="text" id="admin-audio" placeholder="Audio URL" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none"> <button id="add-song-btn" class="w-full bg-[var(--accent-color)] text-black font-bold py-3 px-4 rounded-lg hover:opacity-90 transition">Add Song</button> </div>
+                            <div class="neumorphic p-6"> <h2 class="text-xl font-semibold mb-4">Manage Songs</h2> <div id="manage-songs-list" class="max-h-96 overflow-y-auto"></div> </div>
                         </div>
                     </div>
                 </div>
@@ -131,30 +80,11 @@
 
         <!-- Music Player -->
         <footer class="neumorphic flex-shrink-0 flex flex-col p-3 z-20">
-             <div class="w-full max-w-2xl mx-auto flex items-center space-x-2 progress-bar-container">
-                <span id="current-time" class="text-xs text-[var(--text-secondary)] w-10 text-right">0:00</span>
-                <input id="progress-bar" type="range" min="0" max="100" value="0" class="w-full" style="background: linear-gradient(to right, var(--accent-color) 0%, var(--ui-color) 0%);">
-                <span id="duration" class="text-xs text-[var(--text-secondary)] w-10">0:00</span>
-            </div>
+             <div class="w-full max-w-2xl mx-auto flex items-center space-x-2 progress-bar-container"> <span id="current-time" class="text-xs text-[var(--text-secondary)] w-10 text-right">0:00</span> <input id="progress-bar" type="range" min="0" max="100" value="0" class="w-full" style="background: linear-gradient(to right, var(--accent-color) 0%, var(--ui-color) 0%);"> <span id="duration" class="text-xs text-[var(--text-secondary)] w-10">0:00</span> </div>
             <div class="flex items-center w-full mt-2">
-                <div class="w-1/2 md:w-1/4 flex items-center min-w-0">
-                    <img id="current-track-img" src="https://placehold.co/64x64/282C34/F5F5F5?text=Echo" alt="Album Art" class="w-14 h-14 rounded-lg mr-4 shadow-lg flex-shrink-0">
-                    <div class="min-w-0"><h3 id="current-track-title" class="font-bold text-base text-white truncate">Welcome</h3><p id="current-track-artist" class="text-sm text-[var(--text-secondary)] hover:underline cursor-pointer truncate">Select a song</p></div>
-                </div>
-                <div class="w-1/2 md:w-1/2 flex justify-center md:justify-center items-center space-x-4 md:space-x-8">
-                     <i id="shuffle-btn" class="fas fa-random text-xl text-[var(--text-secondary)] hover:text-white cursor-pointer transition hidden md:block"></i>
-                     <i id="prev-btn" class="fas fa-step-backward text-2xl text-white cursor-pointer transition"></i>
-                     <button id="play-pause-btn" class="neumorphic-button w-16 h-16 flex items-center justify-center text-white"><i id="play-pause-icon" class="fas fa-play text-2xl"></i></button>
-                     <i id="next-btn" class="fas fa-step-forward text-2xl text-white cursor-pointer transition"></i>
-                     <i id="repeat-btn" class="fas fa-redo text-xl text-[var(--text-secondary)] hover:text-white cursor-pointer transition hidden md:block"></i>
-                </div>
-                <div class="w-1/4 hidden md:flex items-center justify-end space-x-4">
-                    <i id="like-btn" class="far fa-heart text-[var(--text-secondary)] hover:text-white cursor-pointer text-lg transition"></i>
-                    <div class="flex items-center space-x-2 volume-container w-32">
-                        <i id="volume-icon" class="fas fa-volume-up text-lg text-[var(--text-secondary)] hover:text-white cursor-pointer transition"></i>
-                        <input id="volume-slider" type="range" min="0" max="100" value="80" class="w-full">
-                    </div>
-                </div>
+                <div class="w-1/2 md:w-1/4 flex items-center min-w-0"> <img id="current-track-img" src="https://placehold.co/64x64/282C34/F5F5F5?text=Echo" alt="Album Art" class="w-14 h-14 rounded-lg mr-4 shadow-lg flex-shrink-0"> <div class="min-w-0"><h3 id="current-track-title" class="font-bold text-base text-white truncate">Welcome</h3><p id="current-track-artist" class="text-sm text-[var(--text-secondary)] hover:underline cursor-pointer truncate">Select a song</p></div> </div>
+                <div class="w-1/2 md:w-1/2 flex justify-center md:justify-center items-center space-x-4 md:space-x-8"> <i id="shuffle-btn" class="fas fa-random text-xl text-[var(--text-secondary)] hover:text-white cursor-pointer transition hidden md:block"></i> <i id="prev-btn" class="fas fa-step-backward text-2xl text-white cursor-pointer transition"></i> <button id="play-pause-btn" class="neumorphic-button w-16 h-16 flex items-center justify-center text-white"><i id="play-pause-icon" class="fas fa-play text-2xl"></i></button> <i id="next-btn" class="fas fa-step-forward text-2xl text-white cursor-pointer transition"></i> <i id="repeat-btn" class="fas fa-redo text-xl text-[var(--text-secondary)] hover:text-white cursor-pointer transition hidden md:block"></i> </div>
+                <div class="w-1/4 hidden md:flex items-center justify-end space-x-4"> <i id="like-btn" class="far fa-heart text-[var(--text-secondary)] hover:text-white cursor-pointer text-lg transition"></i> <div class="flex items-center space-x-2 volume-container w-32"> <i id="volume-icon" class="fas fa-volume-up text-lg text-[var(--text-secondary)] hover:text-white cursor-pointer transition"></i> <input id="volume-slider" type="range" min="0" max="100" value="80" class="w-full"> </div> </div>
             </div>
         </footer>
         
@@ -167,14 +97,33 @@
         </nav>
     </div>
     
-    <div id="modal-overlay" class="fixed inset-0 bg-black/70 flex items-center justify-center hidden-view z-50 p-4">
-        <div id="modal-content" class="neumorphic p-6 w-full max-w-sm transition-transform transform scale-95 opacity-0"><h2 id="modal-title" class="text-xl font-bold mb-4">Modal</h2><p id="modal-message" class="text-sm text-[var(--text-secondary)] mb-4"></p><input type="password" id="modal-input" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none" placeholder="Enter password..."><div class="flex justify-end space-x-3"><button id="modal-cancel-btn" class="font-bold text-[var(--text-secondary)] py-2 px-4 rounded-lg hover:bg-black/10 transition">Cancel</button><button id="modal-confirm-btn" class="bg-[var(--accent-color)] text-black font-bold py-2 px-4 rounded-lg hover:opacity-90 transition">Confirm</button></div></div>
-    </div>
-
+    <div id="modal-overlay" class="fixed inset-0 bg-black/70 flex items-center justify-center hidden-view z-50 p-4"> <div id="modal-content" class="neumorphic p-6 w-full max-w-sm transition-transform transform scale-95 opacity-0"><h2 id="modal-title" class="text-xl font-bold mb-4">Modal</h2><p id="modal-message" class="text-sm text-[var(--text-secondary)] mb-4"></p><input type="password" id="modal-input" class="neumorphic-inset w-full p-3 mb-4 focus:outline-none" placeholder="Enter password..."><div class="flex justify-end space-x-3"><button id="modal-cancel-btn" class="font-bold text-[var(--text-secondary)] py-2 px-4 rounded-lg hover:bg-black/10 transition">Cancel</button><button id="modal-confirm-btn" class="bg-[var(--accent-color)] text-black font-bold py-2 px-4 rounded-lg hover:opacity-90 transition">Confirm</button></div></div> </div>
     <audio id="audio-player" src=""></audio>
 
-    <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    <!-- PART 1: ADD FIREBASE LIBRARIES -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // PART 2: PASTE YOUR FIREBASE CONFIGURATION HERE
+        // ===============================================
+        // Replace the object below with the firebaseConfig object you copied from the Firebase console.
+        const firebaseConfig = {
+            apiKey: "AIzaSyBRZ4sEHaSdJ7JUzgY5NlJPwP-iEiL57W0",
+            authDomain: "echovibe-player.firebaseapp.com",
+            projectId: "echovibe-player",
+            storageBucket: "echovibe-player.firebasestorage.app",
+            messagingSenderId: "788953575466",
+            appId: "1:788953575466:web:a134e094253cf76e2fd353",
+            measurementId: "G-61FEP7VTH8"
+        };
+        // ===============================================
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const songsCollection = collection(db, "songs");
+
         let songs = [], currentSongIndex = 0, isPlaying = false, likedSongs = [], isShuffle = false, repeatMode = 0, lastVolume = 80;
 
         const $ = (selector) => document.querySelector(selector);
@@ -184,19 +133,36 @@
         const audioPlayer = $('#audio-player'), progressBar = $('#progress-bar'), volumeSlider = $('#volume-slider');
         const modalOverlay = $('#modal-overlay'), modalContent = $('#modal-content'), modalInput = $('#modal-input');
         let modalResolve;
+        
+        // --- REAL-TIME DATA LISTENER ---
+        onSnapshot(songsCollection, (snapshot) => {
+            songs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            renderUI();
+            
+            // If a song was deleted while playing, handle it gracefully
+            const currentSongStillExists = songs.find(s => s.id === (songs[currentSongIndex]?.id));
+            if (!currentSongStillExists && songs.length > 0) {
+                 loadSong(0);
+                 pauseSong();
+            } else if (songs.length === 0) {
+                // Handle case where all songs are deleted
+                $('#current-track-img').src = "https://placehold.co/64x64/282C34/F5F5F5?text=Echo";
+                $('#current-track-title').textContent = "Welcome";
+                $('#current-track-artist').textContent = "Add songs in the Admin panel";
+                audioPlayer.src = "";
+                pauseSong();
+            }
+        });
 
         function loadInitialData() {
-            const defaultSongs = [ { title: 'Golden Hour', artist: 'JVKE', thumbnail: 'https://i.scdn.co/image/ab67616d0000b27386a8ab515de4b7a2536c4621', audio: 'https://dl.dropboxusercontent.com/scl/fi/o6mrncf39a0waaot7r2j1/jvke-golden-hour-official-lyric-video.mp3?rlkey=r38y167r6wu0y4swgjl5m7z6j&dl=0' }, { title: 'Shinunoga E-Wa', artist: 'Fujii Kaze', thumbnail: 'https://i1.sndcdn.com/artworks-Rk2G3bHDx325-0-t500x500.jpg', audio: 'https://dl.dropboxusercontent.com/scl/fi/f0z9nvy2bn23agmlnvxec/Fujii-Kaze-Shinunoga-E-Wa.mp3?rlkey=tflw29g4a0d9k7jw46y3d31fe&dl=0' }, { title: 'Until I Found You', artist: 'Stephen Sanchez', thumbnail: 'https://i1.sndcdn.com/artworks-b1n3pxI3b0A8-0-t500x500.jpg', audio: 'https://dl.dropboxusercontent.com/scl/fi/9qg55vxt5kwd8q3d3qnwx/Stephen-Sanchez-Until-I-Found-You.mp3?rlkey=jflnxm4j02p0214y1hkjns9y8&dl=0' } ];
-            songs = JSON.parse(localStorage.getItem('echovibe_songs')) || defaultSongs;
+            // Liked songs are still local to each user's browser
             likedSongs = JSON.parse(localStorage.getItem('echovibe_liked')) || [];
-            if (!localStorage.getItem('echovibe_songs')) localStorage.setItem('echovibe_songs', JSON.stringify(songs));
         }
 
-        function saveData() {
-            localStorage.setItem('echovibe_songs', JSON.stringify(songs));
+        function saveLikedSongs() {
             localStorage.setItem('echovibe_liked', JSON.stringify(likedSongs));
         }
-
+        
         function showView(viewName) {
             Object.values(allViews).forEach(v => v.classList.add('hidden-view'));
             if (allViews[viewName]) allViews[viewName].classList.remove('hidden-view');
@@ -204,7 +170,6 @@
             $('#main-content').scrollTop = 0;
             $$('.nav-link, .mobile-nav-link').forEach(l => l.classList.remove('active-link'));
             $$(`#${viewName}-link, #${viewName}-link-mobile, #${viewName}-switch-btn, #${viewName}-switch-btn-mobile`).forEach(l => l.classList.add('active-link'));
-            if(viewName === 'admin') renderManageList();
         }
 
         function createPlaylistItem(song, index) {
@@ -219,10 +184,10 @@
         const createSongListItem = (song, index, options = {}) => {
             const li = document.createElement('li');
             li.className = 'flex items-center p-3 rounded-lg hover:bg-black/10 cursor-pointer group';
-            li.dataset.songId = song.audio;
+            li.dataset.songId = song.id;
             li.innerHTML = `<img src="${song.thumbnail}" class="w-12 h-12 rounded-md mr-4"><div class="flex-1 min-w-0"><h4 class="font-semibold text-white truncate">${song.title}</h4><p class="song-artist text-sm text-[var(--text-secondary)] hover:underline truncate">${song.artist}</p></div><div class="sound-bar"><span></span><span></span><span></span></div>${options.isManagement ? `<button class="delete-song-btn text-red-500 opacity-50 hover:opacity-100 transition-opacity ml-4"><i class="fas fa-trash"></i></button>` : `<button class="play-song-btn text-white opacity-0 group-hover:opacity-100 transition-opacity ml-4"><i class="fas fa-play text-lg"></i></button>`}`;
             if(options.isManagement){
-                li.querySelector('.delete-song-btn').onclick = async (e) => { e.stopPropagation(); if (await showModal({title:'Delete Song', message:`Are you sure you want to delete "${song.title}"?`, type:'confirm'})) deleteSong(index); };
+                li.querySelector('.delete-song-btn').onclick = async (e) => { e.stopPropagation(); if (await showModal({title:'Delete Song', message:`Are you sure you want to delete "${song.title}"?`, type:'confirm'})) deleteSong(song.id); };
             } else {
                 li.onclick = () => { loadSong(index); playSong(); };
                 li.querySelector('.song-artist').onclick = (e) => { e.stopPropagation(); showArtistPage(song.artist); };
@@ -233,128 +198,58 @@
         function renderUI() {
             renderList('playlist-grid', songs.slice(0, 5), createPlaylistItem);
             renderList('your-playlists', songs, createSongListItem);
-            renderList('liked-songs-grid', songs.filter(s => likedSongs.includes(s.audio)), createSongListItem);
-            renderManageList();
+            renderList('liked-songs-grid', songs.filter(s => likedSongs.includes(s.id)), createSongListItem);
+            renderList('manage-songs-list', songs, (song, index) => createSongListItem(song, index, {isManagement: true}));
         }
         
         function renderList(containerId, songList, itemCreator) {
             const container = $(`#${containerId}`); container.innerHTML = '';
-            const list = document.createElement('ul'); list.className = containerId.includes('grid') ? '' : "space-y-2";
-            songList.forEach((song, i) => { const index = songs.findIndex(s => s.audio === song.audio); container.appendChild(itemCreator(song, index)); });
+            songList.forEach((song, i) => { const index = songs.findIndex(s => s.id === song.id); container.appendChild(itemCreator(song, index)); });
         }
         
-        function renderManageList() {
-            const container = $('#manage-songs-list'); container.innerHTML = '';
-            const list = document.createElement('ul'); list.className = "space-y-2";
-            songs.forEach((song, index) => list.appendChild(createSongListItem(song, index, {isManagement: true})));
-            container.appendChild(list);
-        }
-        
-        function deleteSong(index) {
-            const song = songs[index];
-            const likedIndex = likedSongs.indexOf(song.audio);
-            if(likedIndex > -1) likedSongs.splice(likedIndex, 1);
-            songs.splice(index, 1);
-            saveData();
-            renderUI();
-            if(index === currentSongIndex) {
-                loadSong(0);
-                pauseSong();
-            } else if (index < currentSongIndex) {
-                currentSongIndex--;
-            }
+        async function deleteSong(songId) {
+            await deleteDoc(doc(db, "songs", songId));
+            // The onSnapshot listener will handle the UI update automatically.
         }
 
-        function updateNowPlayingIndicator() { $$('[data-song-id]').forEach(el => el.classList.remove('now-playing')); if(songs[currentSongIndex]) { const el = $(`[data-song-id="${songs[currentSongIndex].audio}"]`); if(el) el.classList.add('now-playing'); } }
+        function updateNowPlayingIndicator() { $$('[data-song-id]').forEach(el => el.classList.remove('now-playing')); if(songs[currentSongIndex]) { const el = $(`[data-song-id="${songs[currentSongIndex].id}"]`); if(el) el.classList.add('now-playing'); } }
         function loadSong(index) { currentSongIndex = index; const song = songs[index]; if(!song) return; audioPlayer.src = song.audio; $('#current-track-img').src = song.thumbnail; $('#current-track-title').textContent = song.title; $('#current-track-artist').textContent = song.artist; updateLikeButton(); updateNowPlayingIndicator(); audioPlayer.onloadedmetadata = () => $('#duration').textContent = formatTime(audioPlayer.duration); }
         function playSong() { if(!audioPlayer.src) return; isPlaying = true; audioPlayer.play(); $('#play-pause-icon').className = 'fas fa-pause text-2xl'; }
         function pauseSong() { isPlaying = false; audioPlayer.pause(); $('#play-pause-icon').className = 'fas fa-play text-2xl'; }
         function togglePlayPause() { isPlaying ? pauseSong() : playSong(); }
         function handleSongEnd() { if (repeatMode === 2) { audioPlayer.currentTime = 0; playSong(); } else { nextSong(); } }
-        function nextSong() { let nextIndex = isShuffle ? Math.floor(Math.random() * songs.length) : (currentSongIndex + 1); if (repeatMode === 1 && currentSongIndex === songs.length - 1 && !isShuffle) nextIndex = 0; loadSong(nextIndex % songs.length); playSong(); }
-        function prevSong() { loadSong((currentSongIndex - 1 + songs.length) % songs.length); playSong(); }
+        function nextSong() { if(songs.length === 0) return; let nextIndex = isShuffle ? Math.floor(Math.random() * songs.length) : (currentSongIndex + 1); if (repeatMode === 1 && currentSongIndex === songs.length - 1 && !isShuffle) nextIndex = 0; loadSong(nextIndex % songs.length); playSong(); }
+        function prevSong() { if(songs.length === 0) return; loadSong((currentSongIndex - 1 + songs.length) % songs.length); playSong(); }
         function updateProgressBar() { if (audioPlayer.duration) { const p = (audioPlayer.currentTime / audioPlayer.duration) * 100; progressBar.value = p; progressBar.style.background = `linear-gradient(to right, var(--accent-color) ${p}%, var(--ui-color) ${p}%)`; $('#current-time').textContent = formatTime(audioPlayer.currentTime); } }
         function formatTime(s) { const m = Math.floor(s / 60); const sec = Math.floor(s % 60); return `${m}:${sec < 10 ? '0' : ''}${sec}`; }
         function updateVolumeIcon() { let i = 'up'; if (audioPlayer.muted || audioPlayer.volume === 0) i = 'mute'; else if (audioPlayer.volume < 0.5) i = 'down'; $('#volume-icon').className = `fas fa-volume-${i} text-lg text-[var(--text-secondary)] hover:text-white cursor-pointer transition`; }
         function toggleMute() { audioPlayer.muted = !audioPlayer.muted; volumeSlider.value = audioPlayer.muted ? 0 : lastVolume; audioPlayer.volume = volumeSlider.value / 100; updateVolumeIcon(); }
-        
-        function updateLikeButton() {
-            const isLiked = songs[currentSongIndex] && likedSongs.includes(songs[currentSongIndex].audio);
-            const likeButton = $('#like-btn');
-            likeButton.classList.toggle('fas', isLiked); // solid icon
-            likeButton.classList.toggle('far', !isLiked); // regular icon
-            likeButton.classList.toggle('text-[var(--accent-color)]', isLiked);
-        }
-
-        function toggleLike() {
-            const song = songs[currentSongIndex];
-            if (!song) return;
-            const songId = song.audio;
-            const likedIndex = likedSongs.indexOf(songId);
-            
-            if (likedIndex > -1) {
-                likedSongs.splice(likedIndex, 1);
-            } else {
-                likedSongs.push(songId);
-            }
-            
-            saveData();
-            updateLikeButton();
-            renderList('liked-songs-grid', songs.filter(s => likedSongs.includes(s.audio)), createSongListItem);
-        }
-
+        function updateLikeButton() { const isLiked = songs[currentSongIndex] && likedSongs.includes(songs[currentSongIndex].id); const likeButton = $('#like-btn'); likeButton.classList.toggle('fas', isLiked); likeButton.classList.toggle('far', !isLiked); likeButton.classList.toggle('text-[var(--accent-color)]', isLiked); }
+        function toggleLike() { const song = songs[currentSongIndex]; if (!song) return; const songId = song.id; const likedIndex = likedSongs.indexOf(songId); if (likedIndex > -1) { likedSongs.splice(likedIndex, 1); } else { likedSongs.push(songId); } saveLikedSongs(); updateLikeButton(); renderList('liked-songs-grid', songs.filter(s => likedSongs.includes(s.id)), createSongListItem); }
         function showArtistPage(artistName) { $('#artist-name-header').textContent = artistName; renderList('artist-songs-grid', songs.filter(s => s.artist === artistName), createSongListItem); showView('artist'); }
-        
-        function showModal({ title, message, type = 'alert' }) {
-            $('#modal-title').textContent = title; $('#modal-message').innerHTML = message || ''; $('#modal-message').style.display = message ? 'block' : 'none';
-            modalInput.style.display = type === 'prompt' ? 'block' : 'none';
-            $('#modal-cancel-btn').style.display = type !== 'alert' ? 'inline-block' : 'none';
-            $('#modal-confirm-btn').textContent = type === 'confirm' ? 'Delete' : 'Confirm';
-            if (type === 'alert') $('#modal-confirm-btn').textContent = 'OK';
-            if (type === 'confirm') $('#modal-confirm-btn').classList.add('bg-red-500'); else $('#modal-confirm-btn').classList.remove('bg-red-500');
-            modalInput.value = '';
-            modalOverlay.classList.remove('hidden-view');
-            setTimeout(() => modalContent.classList.add('scale-100', 'opacity-100'), 10);
-            return new Promise(resolve => { modalResolve = resolve; });
-        }
+        function showModal({ title, message, type = 'alert' }) { $('#modal-title').textContent = title; $('#modal-message').innerHTML = message || ''; $('#modal-message').style.display = message ? 'block' : 'none'; modalInput.style.display = type === 'prompt' ? 'block' : 'none'; $('#modal-cancel-btn').style.display = type !== 'alert' ? 'inline-block' : 'none'; $('#modal-confirm-btn').textContent = type === 'confirm' ? 'Delete' : 'Confirm'; if (type === 'alert') $('#modal-confirm-btn').textContent = 'OK'; if (type === 'confirm') $('#modal-confirm-btn').classList.add('bg-red-500'); else $('#modal-confirm-btn').classList.remove('bg-red-500'); modalInput.value = ''; modalOverlay.classList.remove('hidden-view'); setTimeout(() => modalContent.classList.add('scale-100', 'opacity-100'), 10); return new Promise(resolve => { modalResolve = resolve; }); }
         function hideModal() { modalContent.classList.remove('scale-100', 'opacity-100'); setTimeout(() => modalOverlay.classList.add('hidden-view'), 200); }
         
-        // Event Listeners
-        $('#play-pause-btn').onclick = togglePlayPause;
-        $('#next-btn').onclick = nextSong;
-        $('#prev-btn').onclick = prevSong;
-        audioPlayer.ontimeupdate = updateProgressBar;
-        audioPlayer.onended = handleSongEnd;
+        $('#play-pause-btn').onclick = togglePlayPause; $('#next-btn').onclick = nextSong; $('#prev-btn').onclick = prevSong;
+        audioPlayer.ontimeupdate = updateProgressBar; audioPlayer.onended = handleSongEnd;
         progressBar.oninput = (e) => { if(audioPlayer.duration) audioPlayer.currentTime = (e.target.value / 100) * audioPlayer.duration; };
         volumeSlider.oninput = (e) => { lastVolume = e.target.value; audioPlayer.muted = false; audioPlayer.volume = lastVolume / 100; updateVolumeIcon(); };
-        $('#volume-icon').onclick = toggleMute;
-        $('#like-btn').onclick = toggleLike;
+        $('#volume-icon').onclick = toggleMute; $('#like-btn').onclick = toggleLike;
         $('#current-track-artist').onclick = () => { if(songs[currentSongIndex]) showArtistPage(songs[currentSongIndex].artist); };
         $('#shuffle-btn').onclick = (e) => { isShuffle = !isShuffle; e.currentTarget.classList.toggle('text-[var(--accent-color)]', isShuffle); };
         $('#repeat-btn').onclick = (e) => { repeatMode = (repeatMode + 1) % 3; e.currentTarget.classList.toggle('text-[var(--accent-color)]', repeatMode !== 0); e.currentTarget.innerHTML = repeatMode === 2 ? '<sup>1</sup>' : ''; };
-        
         $$('.nav-link, .mobile-nav-link').forEach(l => l.onclick = (e) => { e.preventDefault(); showView(e.currentTarget.id.replace(/-link(-mobile)?|(-switch-btn(-mobile)?)/, '')); });
-        
         $('#modal-confirm-btn').onclick = () => { hideModal(); modalResolve(modalInput.style.display === 'none' ? true : modalInput.value); };
         $('#modal-cancel-btn').onclick = () => { hideModal(); modalResolve(null); };
         
-        async function handleAdminAccess() {
-            const password = await showModal({ title: 'Admin Access', message: 'Enter password to manage songs.', type: 'prompt' });
-            if (password === "echoadmin") showView('admin');
-            else if (password !== null) showModal({ title: 'Access Denied', message: 'Incorrect password.' });
-        }
+        async function handleAdminAccess() { const password = await showModal({ title: 'Admin Access', message: 'Enter password to manage songs.', type: 'prompt' }); if (password === "echoadmin") showView('admin'); else if (password !== null) showModal({ title: 'Access Denied', message: 'Incorrect password.' }); }
         $$('#admin-switch-btn, #admin-switch-btn-mobile').forEach(b => b.onclick = handleAdminAccess);
         
-        $('#search-input').oninput = (e) => {
-            const term = e.target.value.toLowerCase(), container = $('#search-results-grid'); container.innerHTML = '';
-            if(term.length > 0) renderList('search-results-grid', songs.filter(s => s.title.toLowerCase().includes(term) || s.artist.toLowerCase().includes(term)), createPlaylistItem);
-        };
+        $('#search-input').oninput = (e) => { const term = e.target.value.toLowerCase(); renderList('search-results-grid', songs.filter(s => s.title.toLowerCase().includes(term) || s.artist.toLowerCase().includes(term)), createPlaylistItem); };
         $('#add-song-btn').onclick = async () => {
-            const [title, artist, thumbnail, audio] = ['#admin-title', '#admin-artist', '#admin-thumbnail', '#admin-audio'].map(id => $(id).value.trim());
-            if (title && artist && thumbnail && audio) {
-                songs.push({ title, artist, thumbnail, audio });
-                saveData();
-                renderUI();
+            const newSong = { title: $('#admin-title').value.trim(), artist: $('#admin-artist').value.trim(), thumbnail: $('#admin-thumbnail').value.trim(), audio: $('#admin-audio').value.trim() };
+            if (newSong.title && newSong.artist && newSong.thumbnail && newSong.audio) {
+                await addDoc(songsCollection, newSong);
                 ['#admin-title', '#admin-artist', '#admin-thumbnail', '#admin-audio'].forEach(id => $(id).value = '');
                 await showModal({ title: 'Success', message: 'Song added successfully!' });
                 showView('home');
@@ -362,11 +257,9 @@
         };
 
         loadInitialData();
-        renderUI();
         audioPlayer.volume = volumeSlider.value / 100;
         updateVolumeIcon();
-    });
     </script>
+
 </body>
 </html>
-
